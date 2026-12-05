@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17101F">
+  <meta name="description" content="Преобразование русских числительных и текстовые вычисления.">
+  <title>Очко — сервис текстовых вычислений</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <img class="logo" src="assets/logo.webp" alt="Очко" width="2172" height="724">
+      <a class="about-link" href="#about">О сервисе <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Сервис текстовых вычислений</p>
+      <h1 id="page-title">У каждого слова <em>своё значение.</em></h1>
+      <p class="intro-text">Преобразовывайте числа, записанные словами, и выполняйте вычисления в одном пространстве.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="form-title">
+        <div class="mode-switch" role="group" aria-label="Режим работы">
+          <button type="button" data-mode="calculate" aria-pressed="true">Вычисление</button>
+          <button type="button" data-mode="convert" aria-pressed="false">Преобразование</button>
+        </div>
+        <div class="form-heading">
+          <h2 id="form-title">Вычисление</h2>
+          <p id="form-description">Введите два числа и выберите действие.</p>
+        </div>
+        <form id="calculator" novalidate>
+          <div class="field">
+            <label id="first-label" for="first">Первое число</label>
+            <input id="first" type="text" autocomplete="off" spellcheck="false" placeholder="Например, сто двадцать пять" aria-describedby="first-feedback input-help" aria-invalid="false">
+            <p class="feedback" id="first-feedback" aria-live="polite"></p>
+          </div>
+          <div id="calculation-fields">
+            <fieldset class="operations">
+              <legend>Операция</legend>
+              <div class="operation-grid">
+                <button type="button" data-op="+" aria-pressed="true" aria-label="Сложение"><span aria-hidden="true">+</span><small>Сложение</small></button>
+                <button type="button" data-op="-" aria-pressed="false" aria-label="Вычитание"><span aria-hidden="true">−</span><small>Вычитание</small></button>
+                <button type="button" data-op="*" aria-pressed="false" aria-label="Умножение"><span aria-hidden="true">×</span><small>Умножение</small></button>
+                <button type="button" data-op="/" aria-pressed="false" aria-label="Деление"><span aria-hidden="true">÷</span><small>Деление</small></button>
+              </div>
+            </fieldset>
+            <div class="field second-field">
+              <label for="second">Второе число</label>
+              <input id="second" type="text" autocomplete="off" spellcheck="false" placeholder="Например, четыре" aria-describedby="second-feedback input-help" aria-invalid="false">
+              <p class="feedback" id="second-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="submit-button" type="submit">Вычислить <span aria-hidden="true">→</span></button>
+            <button class="secondary" type="button" id="reset-button">Сбросить</button>
+          </div>
+        </form>
+        <div class="input-help" id="input-help"><span class="info-icon" aria-hidden="true">i</span><p>Целые числа от <strong>0 до 999</strong> — словами или цифрами. В каждом поле используйте один формат записи.</p></div>
+      </section>
+      <div class="output-column">
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="section-header"><h2 id="result-title">Результат</h2><span id="result-state" class="state">Ожидание</span></div>
+          <div id="result-content" class="result-content" aria-live="polite" aria-atomic="true">
+            <p id="expression" class="expression">Здесь появится результат</p>
+            <p id="result-value" class="result-value">—</p>
+            <p id="result-message" class="result-message">Выполните первую операцию.</p>
+            <p id="result-time" class="result-time"></p>
+          </div>
+          <div class="result-footer">
+            <button class="copy-button" id="copy-button" type="button" disabled>
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+              Копировать результат
+            </button>
+            <p id="copy-message" class="copy-message" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="panel history-panel" aria-labelledby="history-title">
+          <div class="section-header"><h2 id="history-title">История</h2><button type="button" id="clear-history" class="text-button" disabled>Очистить историю</button></div>
+          <div id="history-empty" class="history-empty"><p>История пока пуста.</p><p>Здесь появятся выполненные операции.</p></div>
+          <ol id="history-list" class="history-list" aria-live="polite"></ol>
+          <p class="history-note">Последние 5 операций за текущий сеанс.</p>
+        </section>
+      </div>
+    </div>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">Принцип работы</p><h2 id="about-title">От слова к числу.</h2></div>
+      <p>Сервис распознаёт русские числительные, проверяет порядок слов и переводит их в числа. Можно сочетать разные способы записи в двух полях. Например, «сто» + 25 = 125. Результаты доступны для копирования, а история сохраняется до перезагрузки страницы.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>Очко</span><span>Сервис текстовых вычислений</span></div></footer>
+</body>
+</html>
